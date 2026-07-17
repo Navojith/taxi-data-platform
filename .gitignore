@@ -24,3 +24,10 @@ data/checkpoints/
 
 # macOS
 .DS_Store
+
+
+# temp
+docker/
+docker-compose.yml
+docker-compose.override.yml
+.dockerignore
