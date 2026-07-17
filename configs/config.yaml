@@ -7,6 +7,12 @@ dataset:
   files:
     - yellow_tripdata_2023-01.parquet
     - yellow_tripdata_2023-02.parquet
+  download:
+    timeout_seconds: 60
+    retries: 5
+    chunk_size_mb: 8
+  reader:
+    batch_size: 50000
 
 database:
   schema:

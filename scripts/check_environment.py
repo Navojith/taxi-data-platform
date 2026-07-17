@@ -4,13 +4,9 @@ from etl.common.config import (
     app_config
 )
 from etl.common.database import engine
-from etl.common.logger import (
-    configure_logging,
-    get_logger
-)
+from etl.common.logger import get_logger
 
 def main():
-    configure_logging()
     logger = get_logger("environment-check")
     logger.info(
         "configuration_loaded",
@@ -18,7 +14,7 @@ def main():
     )
     logger.info(
         "yaml_loaded",
-        application=app_config["application"]["name"]
+        application=app_config.application.name
     )
     with engine.connect() as connection:
         result = connection.execute(

@@ -1,6 +1,7 @@
 from pathlib import Path
 import yaml
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
+from etl.common.schemas import AppConfig
 
 class Settings(BaseSettings):
     environment: str = "development"
@@ -9,18 +10,25 @@ class Settings(BaseSettings):
     postgres_db: str
     postgres_user: str
     postgres_password: str
+
     raw_data_path: Path = Path("data/raw")
     processed_data_path: Path = Path("data/processed")
+
     log_level: str = "INFO"
 
-    class Config:
-        env_file = ".env"
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        case_sensitive=False
+    )
 
-
-def load_yaml_config():
+def load_yaml_config() -> AppConfig:
     config_file = Path("configs/config.yaml")
-    with config_file.open() as file:
-        return yaml.safe_load(file)
+
+    with config_file.open("r") as file:
+        data = yaml.safe_load(file)
+
+    return AppConfig(**data)
 
 settings = Settings()
 app_config = load_yaml_config()
