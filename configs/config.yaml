@@ -1,0 +1,18 @@
+application:
+  name: taxi-data-platform
+  environment: development
+
+dataset:
+  source_url: https://d37ci6vzurychx.cloudfront.net/trip-data/
+  files:
+    - yellow_tripdata_2023-01.parquet
+    - yellow_tripdata_2023-02.parquet
+
+database:
+  schema:
+    staging: staging
+    warehouse: warehouse
+
+etl:
+  batch_size: 50000
+  max_workers: 4

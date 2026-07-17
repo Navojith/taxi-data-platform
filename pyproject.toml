@@ -6,3 +6,7 @@ requires-python = ">=3.12"
 
 [tool.pytest.ini_options]
 testpaths = ["etl/tests"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["etl*"]
