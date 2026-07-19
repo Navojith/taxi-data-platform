@@ -11,9 +11,21 @@ class DownloadConfig(BaseModel):
     retries: int = 5
     chunk_size_mb: int = 8
 
+class ValidationRuleConfig(BaseModel): 
+    enabled: bool = False
+    columns: list[str] = []
+
+class ValidationRuleset(BaseModel):
+    positive_numeric_columns: ValidationRuleConfig
+    required_columns: ValidationRuleConfig
+    not_null_columns: ValidationRuleConfig
+
+class ValidationConfig(BaseModel):
+    rules: ValidationRuleset
 
 class ReaderConfig(BaseModel):
     batch_size: int = 50000
+    validation: ValidationConfig
 
 
 class DatasetConfig(BaseModel):

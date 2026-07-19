@@ -1,9 +1,7 @@
-"""
-Loading layer.
+from etl.load.parquet_reader import (
+    ParquetBatchReader,
+)
 
-Responsible for:
-
-- database writes
-- bulk inserts
-- warehouse loading
-"""
+__all__ = [
+    "ParquetBatchReader"
+]

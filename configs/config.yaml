@@ -13,6 +13,28 @@ dataset:
     chunk_size_mb: 8
   reader:
     batch_size: 50000
+    validation:
+      rules:
+        positive_numeric_columns:
+          enabled: True
+          columns:
+            - trip_distance
+            - fare_amount
+            - total_amount
+        required_columns:
+          enabled: True
+          columns:
+            - tpep_pickup_datetime
+            - tpep_dropoff_datetime
+            - trip_distance
+            - fare_amount
+            - total_amount
+        not_null_columns:
+          enabled: True
+          columns:
+            - trip_distance
+            - fare_amount
+            - total_amount
 
 database:
   engine:

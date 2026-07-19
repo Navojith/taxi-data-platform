@@ -113,7 +113,7 @@ def download_file(
 
             logger.info(
                 "download_completed",
-                metadata=metadata.model_dump()
+                file=metadata.filename
             )
             return metadata
 
