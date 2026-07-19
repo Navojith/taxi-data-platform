@@ -5,6 +5,7 @@ from sqlalchemy import (
     Integer,
     String,
     Index,
+    UUID
 )
 from sqlalchemy.orm import (
     Mapped,
@@ -15,7 +16,7 @@ from etl.common.database.base import Base
 
 
 class FileAuditEntity(Base):
-    __tablename__ = "file_audit"
+    __tablename__ = "etl_file_audit"
     id: Mapped[int] = mapped_column(
         Integer,
         primary_key=True,
@@ -47,7 +48,7 @@ class FileAuditEntity(Base):
         nullable=True
     )
     pipeline_execution_id: Mapped[str | None] = mapped_column(
-        String(64),
+        UUID(as_uuid=True),
         nullable=True
     )
 

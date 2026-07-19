@@ -1,7 +1,9 @@
 from .postgres_file_audit_repository import (
-    PostgresFileAuditRepository,
+    PostgresFileAuditRepositoryImpl,
 )
+from .pipeline_run_repository import PipelineRunRepositoryImpl
 
 __all__ = [
-    "PostgresFileAuditRepository"
+    "PostgresFileAuditRepositoryImpl",
+    "PipelineRunRepositoryImpl"
 ]

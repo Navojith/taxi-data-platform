@@ -11,7 +11,7 @@ from etl.common.database.engine import (
 )
 
 # Import models so Alembic detects them
-from etl.persistence.models import file_audit
+from etl.persistence.models import file_audit, pipeline_run
 
 
 # this is the Alembic Config object, which provides

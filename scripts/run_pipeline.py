@@ -1,0 +1,140 @@
+from etl.common.logger import get_logger
+
+
+from etl.common.database.transaction import (
+    transactional_session,
+)
+
+
+from etl.domain.audit.pipeline import PipelineStage
+from etl.persistence.repositories.impl.pipeline_run_repository import PipelineRunRepositoryImpl
+
+from etl.persistence.repositories.impl.postgres_file_audit_repository import PostgresFileAuditRepositoryImpl
+from etl.persistence.services.file_audit_service import (
+    FileAuditService,
+)
+from etl.persistence.services.pipeline_run_service import PipelineRunService
+from scripts.download_data import ExtractionStage
+
+
+
+logger = get_logger(
+    "taxi-pipeline"
+)
+
+
+
+def main():
+
+    """
+    Main ETL pipeline entrypoint.
+
+    """
+    with transactional_session() as session:
+        pipeline_repository = (
+            PipelineRunRepositoryImpl(
+                session=session
+            )
+        )
+
+        file_repository = (
+            PostgresFileAuditRepositoryImpl(
+                session=session
+            )
+        )
+       
+        pipeline_service = (
+            PipelineRunService(
+                repository=pipeline_repository
+            )
+        )
+
+        file_audit_service = (
+            FileAuditService(
+                repository=file_repository
+            )
+        )
+
+        pipeline = (
+            pipeline_service.start(
+                pipeline_name="taxi_batch_etl"
+            )
+        )
+
+        try:
+            pipeline_service.update_stage(
+                pipeline,
+                PipelineStage.EXTRACT
+            )
+
+            extract_stage = ExtractionStage(file_audit_service)
+
+            downloaded_files = (
+                extract_stage.execute()
+            )
+
+            pipeline_service.add_files_processed(
+                pipeline,
+                downloaded_files
+            )
+
+
+
+
+            #
+            # Future stages
+            #
+            # pipeline_service.update_stage(
+            #     pipeline,
+            #     PipelineStage.VALIDATE
+            # )
+            #
+            # validation_stage.execute()
+            #
+            #
+            # pipeline_service.update_stage(
+            #     pipeline,
+            #     PipelineStage.TRANSFORM
+            # )
+            #
+            # transform_stage.execute()
+            #
+            #
+            # pipeline_service.update_stage(
+            #     pipeline,
+            #     PipelineStage.LOAD
+            # )
+            #
+            # load_stage.execute()
+            #
+
+
+            pipeline_service.complete(
+                pipeline
+            )
+            logger.info(
+                "pipeline_execution_successful",
+                run_uuid=str(
+                    pipeline.run_uuid
+                )
+            )
+
+
+        except Exception as error:
+            logger.exception(
+                "pipeline_execution_failed",
+                run_uuid=str(
+                    pipeline.run_uuid
+                ),
+                error=str(error)
+            )
+
+            pipeline_service.fail(
+                pipeline
+            )
+            raise
+
+
+
+if __name__ == "__main__":
+    main()
