@@ -28,9 +28,24 @@ class DatabaseSchemaConfig(BaseModel):
     warehouse: str
 
 
-class DatabaseConfig(BaseModel):
-    schema: DatabaseSchemaConfig
+class DatabaseEngineConfig(BaseModel): 
+    future: bool = True
+    echo: bool = False
+    pool_size: int = 10
+    max_overflow: int = 20
+    pool_timeout: int = 30
+    pool_recycle: int = 1800
+    pool_pre_ping: bool = True
 
+class DatabaseSessionConfig(BaseModel):
+    future: bool = True,
+    autoflush: bool =False,
+    expire_on_commit: bool =False,
+
+class DatabaseConfig(BaseModel):
+    engine: DatabaseEngineConfig
+    db_schema: DatabaseSchemaConfig
+    session: DatabaseSessionConfig
 
 class ETLConfig(BaseModel):
     batch_size: int = 50000

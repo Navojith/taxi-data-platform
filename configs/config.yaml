@@ -15,7 +15,21 @@ dataset:
     batch_size: 50000
 
 database:
-  schema:
+  engine:
+    future: True
+    echo: False
+    pool_size: 10
+    max_overflow: 20
+    pool_timeout: 30
+    pool_recycle: 1800
+    pool_pre_ping: True
+
+  session:
+    autoflush: False
+    expire_on_commit: False
+    future: True
+
+  db_schema:
     staging: staging
     warehouse: warehouse
 

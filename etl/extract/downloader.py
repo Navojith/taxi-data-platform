@@ -3,6 +3,7 @@ from pathlib import Path
 import requests
 
 from etl.common.logger import get_logger
+from etl.domain.audit.metadata import FileAuditMetadata
 from etl.extract.checksum import (
     calculate_sha256,
     validate_checksum
@@ -11,10 +12,6 @@ from etl.extract.exceptions import (
     DownloadError,
     ValidationError
 )
-from etl.extract.metadata import (
-    create_file_metadata
-)
-
 logger = get_logger(__name__)
 
 TRANSIENT_ERRORS = (
@@ -50,7 +47,7 @@ def download_file(
                     "existing_file_valid",
                     file=destination.name
                 )
-                return create_file_metadata(
+                return FileAuditMetadata.from_file(
                     destination,
                     expected_checksum
                 )
@@ -105,13 +102,11 @@ def download_file(
                     "checksum_missing",
                     file=destination.name
                 )
-            #
-            # Atomic commit
-            #
+           
             temp_file.rename(
                 destination
             )
-            metadata = create_file_metadata(
+            metadata = FileAuditMetadata.from_file(
                 destination,
                 calculate_sha256(destination)
             )
@@ -123,9 +118,6 @@ def download_file(
             return metadata
 
         except ValidationError:
-            #
-            # Do NOT retry checksum failures
-            #
             logger.error(
                 "checksum_validation_failed",
                 file=destination.name
