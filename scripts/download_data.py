@@ -1,10 +1,12 @@
+from dataclasses import replace
 from pathlib import Path
+
+from sqlalchemy import UUID
 from etl.common.config import app_config, settings
 from etl.common.logger import get_logger
 from etl.extract.downloader import download_file
 from etl.extract.exceptions import DownloadError, ValidationError
 from etl.extract.manifest import ChecksumManifest
-from etl.persistence.repositories.impl.postgres_file_audit_repository import PostgresFileAuditRepositoryImpl
 from etl.persistence.services.file_audit_service import FileAuditService
 
 class ExtractionStage:
@@ -17,7 +19,7 @@ class ExtractionStage:
             file_audit_service
         )
 
-    def execute(self) -> int:
+    def execute(self, pipeline_id: UUID | None = None) -> int:
         downloaded_files = 0
         base_url = app_config.dataset.source_url
         download_options = app_config.dataset.download
@@ -46,8 +48,8 @@ class ExtractionStage:
                     chunk_size=download_options.chunk_size_mb,
                     expected_checksum=checksum
                 )
-
                 downloaded_files += 1
+                metadata = replace(metadata, pipeline_execution_id=pipeline_id)
 
                 self.file_audit_service.register_file(
                     metadata

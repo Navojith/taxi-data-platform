@@ -10,10 +10,13 @@ from etl.domain.audit.pipeline import PipelineStage
 from etl.persistence.repositories.impl.pipeline_run_repository import PipelineRunRepositoryImpl
 
 from etl.persistence.repositories.impl.postgres_file_audit_repository import PostgresFileAuditRepositoryImpl
+from etl.persistence.repositories.impl.validation_batch_audit_repository import ValidationBatchAuditRepositoryImpl
 from etl.persistence.services.file_audit_service import (
     FileAuditService,
 )
 from etl.persistence.services.pipeline_run_service import PipelineRunService
+from etl.persistence.services.validation_batch_audit_service import ValidationBatchAuditService
+from scripts.data_validation import ValidationStage
 from scripts.download_data import ExtractionStage
 
 
@@ -36,13 +39,18 @@ def main():
                 session=session
             )
         )
-
         file_repository = (
             PostgresFileAuditRepositoryImpl(
                 session=session
             )
         )
+        validation_batch_repository = (
+            ValidationBatchAuditRepositoryImpl(
+                session=session
+            )
+        )
        
+
         pipeline_service = (
             PipelineRunService(
                 repository=pipeline_repository
@@ -52,6 +60,11 @@ def main():
         file_audit_service = (
             FileAuditService(
                 repository=file_repository
+            )
+        )
+        validation_batch_service = (
+            ValidationBatchAuditService(
+                repository=validation_batch_repository
             )
         )
 
@@ -68,16 +81,20 @@ def main():
             )
 
             extract_stage = ExtractionStage(file_audit_service)
-
             downloaded_files = (
-                extract_stage.execute()
+                extract_stage.execute(pipeline_id=pipeline.run_uuid)
             )
-
             pipeline_service.add_files_processed(
                 pipeline,
                 downloaded_files
             )
 
+
+            validation_stage = ValidationStage(
+                validation_service=validation_batch_service,
+                pipeline_run_uuid=pipeline.run_uuid
+            )
+            validation_stage.execute()
 
 
 

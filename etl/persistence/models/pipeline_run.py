@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import (
     BigInteger,
@@ -10,11 +11,14 @@ from sqlalchemy import (
     func,
 )
 
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from etl.common.database.base import Base
 from etl.domain.audit.pipeline import PipelineStage, PipelineStatus
 
+if TYPE_CHECKING:
+    from etl.persistence.models.file_audit import FileAuditEntity
+    from etl.persistence.models.validation_batch import ValidationBatchAuditEntity
 
 
 class PipelineRunEntity(Base):
@@ -112,4 +116,16 @@ class PipelineRunEntity(Base):
         DateTime(timezone=True),
         nullable=False,
         server_default=func.now(),
+    )
+
+    # One-to-many: a single pipeline run can produce many file audit rows
+    file_audits: Mapped[list["FileAuditEntity"]] = relationship(
+        "FileAuditEntity",
+        back_populates="pipeline_run",
+    )
+
+    # One-to-many: a single pipeline run can produce many validation batches rows
+    validation_batches: Mapped[list["ValidationBatchAuditEntity"]] = relationship(
+        "ValidationBatchAuditEntity",
+        back_populates="pipeline_run",
     )

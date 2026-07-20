@@ -1,7 +1,9 @@
 from datetime import datetime
+from typing import TYPE_CHECKING
 from sqlalchemy import (
     BigInteger,
     DateTime,
+    ForeignKey,
     Integer,
     String,
     Index,
@@ -10,10 +12,13 @@ from sqlalchemy import (
 from sqlalchemy.orm import (
     Mapped,
     mapped_column,
+    relationship,
 )
 
 from etl.common.database.base import Base
 
+if TYPE_CHECKING:
+    from etl.persistence.models.pipeline_run import PipelineRunEntity
 
 class FileAuditEntity(Base):
     __tablename__ = "etl_file_audit"
@@ -47,9 +52,19 @@ class FileAuditEntity(Base):
         BigInteger,
         nullable=True
     )
+    
+    # --- Foreign Key Constraint ---
     pipeline_execution_id: Mapped[str | None] = mapped_column(
         UUID(as_uuid=True),
-        nullable=True
+        ForeignKey("etl_pipeline_run.run_uuid", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+
+    # --- ORM Relationship ---
+    pipeline_run: Mapped["PipelineRunEntity | None"] = relationship(
+        "PipelineRunEntity",
+        back_populates="file_audits",
     )
 
     __table_args__ = (
