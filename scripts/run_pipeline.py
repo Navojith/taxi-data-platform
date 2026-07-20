@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from etl.common.logger import get_logger
 
 
@@ -7,6 +9,7 @@ from etl.common.database.transaction import (
 
 
 from etl.domain.audit.pipeline import PipelineStage
+from etl.load.parquet_reader import ParquetBatchReader
 from etl.persistence.repositories.impl.pipeline_run_repository import PipelineRunRepositoryImpl
 
 from etl.persistence.repositories.impl.postgres_file_audit_repository import PostgresFileAuditRepositoryImpl
@@ -16,9 +19,10 @@ from etl.persistence.services.file_audit_service import (
 )
 from etl.persistence.services.pipeline_run_service import PipelineRunService
 from etl.persistence.services.validation_batch_audit_service import ValidationBatchAuditService
+from etl.validation.taxi_rules import create_taxi_validation_engine
 from scripts.data_validation import ValidationStage
 from scripts.download_data import ExtractionStage
-
+from etl.common.config import app_config, settings
 
 
 logger = get_logger(
@@ -74,6 +78,12 @@ def main():
             )
         )
 
+        reader = ParquetBatchReader(
+            batch_size=app_config.dataset.reader.batch_size
+        )
+        validation_engine = create_taxi_validation_engine()
+    
+
         try:
             pipeline_service.update_stage(
                 pipeline,
@@ -92,9 +102,14 @@ def main():
 
             validation_stage = ValidationStage(
                 validation_service=validation_batch_service,
-                pipeline_run_uuid=pipeline.run_uuid
+                pipeline_run_uuid=pipeline.run_uuid,
+                reader=reader,
+                engine=validation_engine
             )
-            validation_stage.execute()
+
+            raw_data_dir = Path(settings.raw_data_path) 
+            parquet_files = sorted(raw_data_dir.glob("*.parquet"))
+            validation_stage.execute(files=parquet_files)
 
 
 

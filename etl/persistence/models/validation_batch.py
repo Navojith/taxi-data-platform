@@ -1,5 +1,5 @@
-from datetime import datetime
-from typing import TYPE_CHECKING
+from datetime import datetime, timezone
+from typing import TYPE_CHECKING, Any
 
 from sqlalchemy import (
     BigInteger,
@@ -12,7 +12,7 @@ from sqlalchemy import (
     UUID,
     func,
 )
-
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import (
     Mapped,
     mapped_column,
@@ -60,43 +60,22 @@ class ValidationBatchAuditEntity(Base):
         nullable=False,
     )
 
-
-    rule_name: Mapped[str] = mapped_column(
-        String(100),
-        nullable=False,
-    )
-
-
-    severity: Mapped[ValidationSeverity] = mapped_column(
-        Enum(
-            ValidationSeverity,
-            name="validation_severity",
-        ),
-        nullable=False,
-    )
-
-
-    failed_rows: Mapped[int] = mapped_column(
+    batch_size: Mapped[int] = mapped_column(
         Integer,
         nullable=False,
     )
 
-
-    message: Mapped[str] = mapped_column(
-        Text,
+    # Stores list[ValidationIssue] serialized as JSON/JSONB
+    validation_issues: Mapped[list[dict[str, Any]]] = mapped_column(
+        JSONB,
         nullable=False,
+        default=list,
     )
-
-
-    duration_ms: Mapped[int] = mapped_column(
-        Integer,
-        nullable=False,
-    )
-
 
     validated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         nullable=False,
+        default=lambda: datetime.now(timezone.utc),
     )
 
 

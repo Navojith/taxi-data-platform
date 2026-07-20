@@ -1,69 +1,64 @@
 import pyarrow as pa
 
-from etl.validation.rules.base import (
-    ValidationRule
-)
-from etl.validation.models import (
-    ValidationMetrics
-)
-from etl.validation.result import (
-    ValidationResult
-)
+from etl.validation.result import ValidationResult
+from etl.validation.models import ValidationMetrics
+
+
 
 class ValidationEngine:
+
+
     def __init__(
         self,
-        rules: list[ValidationRule]
+        rules
     ):
+
         self.rules = rules
+
+
 
     def validate(
         self,
         table: pa.Table
     ) -> ValidationResult:
         issues = []
-
         for rule in self.rules:
-            result = rule.validate(
+            issue = rule.validate(
                 table
             )
-            if result:
+            if issue:
                 issues.append(
-                    result
+                    issue
                 )
-
         invalid_rows = sum(
-            issue.failed_rows
-            for issue in issues
+            x.failed_rows
+            for x in issues
         )
+
+
 
         metrics = ValidationMetrics(
             total_rows=
                 table.num_rows,
+            invalid_rows=
+                invalid_rows,
             valid_rows=
                 table.num_rows -
                 invalid_rows,
-            invalid_rows=
-                invalid_rows,
-            issues=tuple(issues)
+            issues=
+                tuple(issues)
         )
 
 
-        if invalid_rows:
-            invalid_table = table
-            valid_table = (
-                pa.Table.from_pylist([])
-            )
-
-
-        else:
-            valid_table = table
-            invalid_table = (
-                pa.Table.from_pylist([])
-            )
 
         return ValidationResult(
-            valid_data=valid_table,
-            invalid_data=invalid_table,
-            metrics=metrics
+
+            valid_data=
+                table,
+
+            invalid_data=
+                pa.table({}),
+
+            metrics=
+                metrics
         )

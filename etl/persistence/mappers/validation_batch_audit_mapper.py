@@ -1,7 +1,10 @@
 
 
+from dataclasses import asdict
+
 from etl.domain.audit.validation_batch import ValidationBatchAudit
 from etl.persistence.models.validation_batch import ValidationBatchAuditEntity
+from etl.validation.models import ValidationIssue, ValidationSeverity
 
 
 class ValidationBatchAuditMapper:
@@ -12,22 +15,22 @@ class ValidationBatchAuditMapper:
 
     @staticmethod
     def to_model(
-        entity: ValidationBatchAudit,
+        domain: ValidationBatchAudit,
     ) -> ValidationBatchAuditEntity:
         """
         Convert a domain entity into a SQLAlchemy model.
         """
 
+        # Serialize dataclass objects into plain dicts for JSONB
+        issues_json = [asdict(issue) for issue in domain.validation_issues]
+
         return ValidationBatchAuditEntity(
-            pipeline_run_uuid=entity.pipeline_run_uuid,
-            file_name=entity.file_name,
-            batch_number=entity.batch_number,
-            rule_name=entity.rule_name,
-            severity=entity.severity,
-            failed_rows=entity.failed_rows,
-            message=entity.message,
-            duration_ms=entity.duration_ms,
-            validated_at=entity.validated_at,
+            pipeline_execution_id=domain.pipeline_run_uuid,
+            file_name=domain.file_name,
+            batch_number=domain.batch_number,
+            validation_issues=issues_json,
+            validated_at=domain.validated_at,
+            batch_size=domain.batch_size
         )
 
     @staticmethod
@@ -37,15 +40,23 @@ class ValidationBatchAuditMapper:
         """
         Convert a SQLAlchemy model into a domain entity.
         """
+        validation_issues: list[ValidationIssue] = []
+
+        # Deserialize JSONB dicts back into ValidationIssue dataclasses
+        for issue_dict in model.validation_issues:
+            vi = ValidationIssue(
+                rule=issue_dict["rule"],
+                severity=ValidationSeverity(issue_dict["severity"]),
+                message=issue_dict["message"],
+                failed_rows=issue_dict["failed_rows"],
+            )
+            validation_issues.append(vi)
 
         return ValidationBatchAudit(
-            pipeline_run_uuid=model.pipeline_run_uuid,
+            pipeline_run_uuid=model.pipeline_execution_id,
             file_name=model.file_name,
             batch_number=model.batch_number,
-            rule_name=model.rule_name,
-            severity=model.severity,
-            failed_rows=model.failed_rows,
-            message=model.message,
-            duration_ms=model.duration_ms,
+            validation_issues=validation_issues,
+            batch_size=model.batch_size,
             validated_at=model.validated_at,
         )
