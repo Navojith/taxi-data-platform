@@ -17,8 +17,8 @@ from etl.common.database.base import Base
 from etl.domain.audit.pipeline import PipelineStage, PipelineStatus
 
 if TYPE_CHECKING:
-    from etl.persistence.models.file_audit import FileAuditEntity
-    from etl.persistence.models.validation_batch import ValidationBatchAuditEntity
+    from etl.persistence.models.audit.file_audit import FileAuditEntity
+    from etl.persistence.models.audit.validation_batch import ValidationBatchAuditEntity
 
 
 class PipelineRunEntity(Base):

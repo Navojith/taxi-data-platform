@@ -74,8 +74,7 @@ SQLAlchemy==2.0.51
 starlette==1.3.1
 structlog==26.1.0
 tabulate==0.10.0
-# Editable Git install with no remote (taxi-data-platform==0.1.0)
--e c:\users\acer\documents\git\orysys\taxi-data-platform
+-e git+https://github.com/Navojith/taxi-data-platform.git@acc2b062d84010fba73c2abd0925c39dd416fcf7#egg=taxi_data_platform
 tomli==2.4.1
 tomlkit==0.15.1
 toposort==1.10

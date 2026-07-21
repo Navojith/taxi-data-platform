@@ -4,7 +4,7 @@ from sqlalchemy import UUID
 
 from etl.domain.audit.validation_batch import ValidationBatchAudit
 from etl.load.parquet_reader import ParquetBatchReader
-from etl.persistence.services.validation_batch_audit_service import ValidationBatchAuditService
+from etl.persistence.services.audit.validation_batch_audit_service import ValidationBatchAuditService
 from etl.validation.engine import ValidationEngine
 
 from etl.common.logger import get_logger

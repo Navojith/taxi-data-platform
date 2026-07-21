@@ -23,7 +23,7 @@ from etl.common.database.base import Base
 from etl.validation.models import ValidationSeverity
 
 if TYPE_CHECKING:
-    from etl.persistence.models.pipeline_run import PipelineRunEntity
+    from etl.persistence.models.audit.pipeline_run import PipelineRunEntity
 
 class ValidationBatchAuditEntity(Base):
     """

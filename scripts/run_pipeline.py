@@ -10,15 +10,14 @@ from etl.common.database.transaction import (
 
 from etl.domain.audit.pipeline import PipelineStage
 from etl.load.parquet_reader import ParquetBatchReader
-from etl.persistence.repositories.impl.pipeline_run_repository import PipelineRunRepositoryImpl
-
-from etl.persistence.repositories.impl.postgres_file_audit_repository import PostgresFileAuditRepositoryImpl
-from etl.persistence.repositories.impl.validation_batch_audit_repository import ValidationBatchAuditRepositoryImpl
-from etl.persistence.services.file_audit_service import (
+from etl.persistence.repositories.audit.impl.pipeline_run_repository import PipelineRunRepositoryImpl
+from etl.persistence.repositories.audit.impl.postgres_file_audit_repository import PostgresFileAuditRepositoryImpl
+from etl.persistence.repositories.audit.impl.validation_batch_audit_repository import ValidationBatchAuditRepositoryImpl
+from etl.persistence.services.audit.file_audit_service import (
     FileAuditService,
 )
-from etl.persistence.services.pipeline_run_service import PipelineRunService
-from etl.persistence.services.validation_batch_audit_service import ValidationBatchAuditService
+from etl.persistence.services.audit.pipeline_run_service import PipelineRunService
+from etl.persistence.services.audit.validation_batch_audit_service import ValidationBatchAuditService
 from etl.validation.taxi_rules import create_taxi_validation_engine
 from scripts.data_validation import ValidationStage
 from scripts.download_data import ExtractionStage

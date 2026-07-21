@@ -4,9 +4,9 @@ from sqlalchemy.orm import Session
 
 from etl.common.logger import get_logger
 from etl.domain.audit.pipeline import PipelineRun
-from etl.persistence.mappers.pipeline_run_mapper import PipelineRunMapper
-from etl.persistence.models.pipeline_run import PipelineRunEntity
-from etl.persistence.repositories.pipeline_repository import PipelineRunRepository
+from etl.persistence.mappers.audit.pipeline_run_mapper import PipelineRunMapper
+from etl.persistence.models.audit.pipeline_run import PipelineRunEntity
+from etl.persistence.repositories.audit.interfaces.pipeline_repository import PipelineRunRepository
 
 
 

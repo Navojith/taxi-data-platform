@@ -11,7 +11,12 @@ from etl.common.database.engine import (
 )
 
 # Import models so Alembic detects them
-from etl.persistence.models import file_audit, pipeline_run
+from etl.persistence.models.audit import (
+    file_audit, pipeline_run, validation_batch
+)
+from etl.persistence.models.warehouse import (
+    dim_ratecode_entity, dim_date_entity, dim_location_entity, dim_payment_entity, fact_taxi_trip
+)
 
 
 # this is the Alembic Config object, which provides

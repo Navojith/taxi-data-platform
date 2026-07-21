@@ -1,6 +1,6 @@
 
 from etl.domain.audit.metadata import FileAuditMetadata
-from etl.persistence.models.file_audit import FileAuditEntity
+from etl.persistence.models.audit.file_audit import FileAuditEntity
 
 
 class FileAuditMapper:

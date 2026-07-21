@@ -3,7 +3,7 @@
 from dataclasses import asdict
 
 from etl.domain.audit.validation_batch import ValidationBatchAudit
-from etl.persistence.models.validation_batch import ValidationBatchAuditEntity
+from etl.persistence.models.audit.validation_batch import ValidationBatchAuditEntity
 from etl.validation.models import ValidationIssue, ValidationSeverity
 
 

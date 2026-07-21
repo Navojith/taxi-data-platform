@@ -1,6 +1,6 @@
 from etl.common.logger import get_logger
 from etl.domain.audit.metadata import FileAuditMetadata
-from etl.persistence.repositories.audit_repository import FileAuditRepository
+from etl.persistence.repositories.audit.interfaces.audit_repository import FileAuditRepository
 
 logger = get_logger(__name__)
 

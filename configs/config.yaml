@@ -29,7 +29,6 @@ dataset:
             - trip_distance
             - fare_amount
             - total_amount
-            - a
         not_null_columns:
           enabled: True
           columns:

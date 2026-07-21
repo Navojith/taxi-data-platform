@@ -7,7 +7,7 @@ from etl.common.logger import get_logger
 from etl.extract.downloader import download_file
 from etl.extract.exceptions import DownloadError, ValidationError
 from etl.extract.manifest import ChecksumManifest
-from etl.persistence.services.file_audit_service import FileAuditService
+from etl.persistence.services.audit.file_audit_service import FileAuditService
 
 class ExtractionStage:
     def __init__(

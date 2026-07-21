@@ -8,9 +8,9 @@ from sqlalchemy.orm import Session
 from etl.common.database.exceptions import RepositoryQueryError, RepositorySaveError
 from etl.common.logger import get_logger
 from etl.domain.audit.metadata import FileAuditMetadata
-from etl.persistence.mappers.file_audit_mapper import FileAuditMapper
-from etl.persistence.models.file_audit import FileAuditEntity
-from etl.persistence.repositories.audit_repository import FileAuditRepository
+from etl.persistence.mappers.audit.file_audit_mapper import FileAuditMapper
+from etl.persistence.models.audit.file_audit import FileAuditEntity
+from etl.persistence.repositories.audit.interfaces.audit_repository import FileAuditRepository
 
 logger = get_logger(__name__)
 

@@ -1,7 +1,7 @@
 from uuid import UUID
 from etl.common.logger import get_logger
 from etl.domain.audit.pipeline import PipelineRun, PipelineStage
-from etl.persistence.repositories.pipeline_repository import PipelineRunRepository
+from etl.persistence.repositories.audit.interfaces.pipeline_repository import PipelineRunRepository
 
 logger = get_logger(__name__)
 

@@ -5,9 +5,9 @@ from sqlalchemy.orm import Session
 
 from etl.common.logger import get_logger
 from etl.domain.audit.validation_batch import ValidationBatchAudit
-from etl.persistence.mappers.validation_batch_audit_mapper import ValidationBatchAuditMapper
-from etl.persistence.models.validation_batch import ValidationBatchAuditEntity
-from etl.persistence.repositories.validation_batch_audit_repository import ValidationBatchAuditRepository
+from etl.persistence.mappers.audit.validation_batch_audit_mapper import ValidationBatchAuditMapper
+from etl.persistence.models.audit.validation_batch import ValidationBatchAuditEntity
+from etl.persistence.repositories.audit.interfaces.validation_batch_audit_repository import ValidationBatchAuditRepository
 
 
 logger = get_logger(__name__)

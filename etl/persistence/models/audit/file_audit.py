@@ -18,7 +18,7 @@ from sqlalchemy.orm import (
 from etl.common.database.base import Base
 
 if TYPE_CHECKING:
-    from etl.persistence.models.pipeline_run import PipelineRunEntity
+    from etl.persistence.models.audit.pipeline_run import PipelineRunEntity
 
 class FileAuditEntity(Base):
     __tablename__ = "etl_file_audit"

@@ -2,7 +2,7 @@
 
 
 from etl.domain.audit.pipeline import PipelineRun
-from etl.persistence.models.pipeline_run import PipelineRunEntity
+from etl.persistence.models.audit.pipeline_run import PipelineRunEntity
 
 
 
